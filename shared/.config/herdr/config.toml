@@ -9,6 +9,8 @@ focus_pane_left = "prefix+h"
 focus_pane_down = "prefix+j"
 focus_pane_up = "prefix+k"
 focus_pane_right = "prefix+l"
+goto = "prefix+ctrl+g"
+edit_scrollback = "prefix+ctrl+e"
 
 workspace_picker = "prefix+w"
 navigate_workspace_up = ["up", "k"]
@@ -17,6 +19,27 @@ navigate_pane_left = []
 navigate_pane_up = []
 navigate_pane_down = []
 navigate_pane_right = []
+
+[[keys.command]]
+key = "prefix+g"
+type = "popup"
+command = 'cd "${HERDR_ACTIVE_PANE_CWD:-.}" && exec lazygit'
+width = "80%"
+height = "80%"
+
+[[keys.command]]
+key = "prefix+e"
+type = "popup"
+command = 'cd "${HERDR_ACTIVE_PANE_CWD:-.}" && exec nvim'
+width = "80%"
+height = "80%"
+
+[[keys.command]]
+key = "prefix+t"
+type = "popup"
+command = 'cd "${HERDR_ACTIVE_PANE_CWD:-.}" && exec "${SHELL:-sh}"'
+width = "80%"
+height = "80%"
 
 [ui]
 prompt_new_tab_name = false
