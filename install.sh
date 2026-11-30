@@ -30,7 +30,7 @@ EOF
 
 # Apps that can be installed. Each app is a set of paths relative to both
 # "${DOTDIR}/shared" (link source) and "${HOME}" (link destination).
-APPS='act actionlint agents alacritty ansible aws bash bash-language-server bat btop bun c cargo-atcoder claude delta deno direnv dive docker eslint eza fd fontconfig fzf git github-cli go hadolint herdr jq kubectl less lua markdownlint-cli2 mise mysql node nvim oxfmt oxlint peco pinact pnpm postgresql prettier readline redis ripgrep rust sh shellcheck shfmt sqlite3 stylelint stylua tig tmux typescript vim wasmer wasmtime yarn yq zsh'
+APPS='act actionlint agents alacritty ansible aws bash bash-language-server bat btop bun c cargo-atcoder claude delta deno direnv dive docker eslint eza fd fontconfig fzf git github-cli go hadolint herdr jq kubectl lazygit less lua markdownlint-cli2 mise mysql node nvim oxfmt oxlint peco pinact pnpm postgresql prettier readline redis ripgrep rust sh shellcheck shfmt sqlite3 stylelint stylua tig tmux typescript vim wasmer wasmtime yarn yq zsh'
 
 app_paths() {
   case "$1" in
@@ -151,6 +151,10 @@ app_paths() {
     kubectl)
       echo .config/sh/env.d/kubectl.sh
       echo .config/sh/rc.d/kubectl.sh
+      ;;
+    lazygit)
+      echo .config/mise/conf.d/lazygit.toml
+      echo .config/lazygit/config.yml
       ;;
     less)
       echo .config/sh/env.d/less.sh
