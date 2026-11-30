@@ -114,6 +114,8 @@
 
 - Follow the conventional commits format: `type(scope): summary`. Write the message in the
   language of the repository's existing commit history; use English when there is none.
+- Keep the backticks around code identifiers (`fieldName`, endpoint paths, etc.) when
+  carrying an issue title into a commit subject or pull request title; do not strip them.
 - When the commit has a corresponding issue, base the summary on the issue title. For a
   Japanese title, drop the trailing 「する」: issue 「XXXにYYYを追加する」 →
   `feat(scope): XXXにYYYを追加`.
