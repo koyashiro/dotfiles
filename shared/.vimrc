@@ -128,7 +128,21 @@ nnoremap <C-k> <C-w>k
 nnoremap <C-l> <C-w>l
 " }}}
 
-" yank to clipboard
-set clipboard+=unnamedplus
+" Send yanks, but not deletes or changes, to the clipboard
+augroup YankToClipboard
+  autocmd!
+  autocmd TextYankPost *
+        \ if v:event.operator ==# 'y' && v:event.regname ==# '' |
+        \   call setreg('+', v:event.regcontents, v:event.regtype) |
+        \ endif
+augroup END
+
+if !has('nvim')
+  " Copy only: an unanswered OSC 52 paste query blocks
+  let g:osc52_disable_paste = 1
+
+  packadd osc52
+  set clipmethod+=osc52
+endif
 
 set scrolloff=4
