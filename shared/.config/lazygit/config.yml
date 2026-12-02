@@ -2,3 +2,4 @@ gui:
   nerdFontsVersion: "3"
 os:
   copyToClipboardCmd: printf "\033]52;c;$(printf %s {{text}} | base64 | tr -d '\n')\a" > /dev/tty
+promptToReturnFromSubprocess: false
