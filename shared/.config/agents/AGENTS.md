@@ -130,6 +130,8 @@
 
 ## Issues and pull requests
 
+- When given an issue link to act on, also read its parent issue and sub-issues before
+  starting, and take their context and constraints into account.
 - Phrase an issue title as the action to take: an imperative in English (`Add YYY to XXX`),
   ending in 「する」 in Japanese (「XXXにYYYを追加する」).
 - Write a pull request title in the same form as a commit subject (see Commits), e.g.
