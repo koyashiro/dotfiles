@@ -189,7 +189,16 @@
   - Outside herdr (`HERDR_ENV` is not `1`):
     `git worktree add -b <branch> <repo-root>/.worktrees/<branch> <default-branch>`, and work
     there yourself.
-- When told to clean up a branch's workspace, remove its worktree and branch from the main
+- When told to clean up (close) a branch's workspace, first confirm which workspace, worktree,
+  and branch are meant; if that is ambiguous, list them and ask before removing anything.
+  Then check that:
+  1. the worktree has no uncommitted changes,
+  2. the changes are merged into the default branch (`gh pr view <branch> --json state`
+     shows `MERGED`, or `git branch -r --contains <branch>` includes `origin/<default-branch>`),
+  3. for an investigation session, the investigation is complete.
+
+  If any check fails, remove nothing; report which one and wait for instructions. Otherwise
+  remove its worktree and branch from the main
   worktree, not from the workspace being removed: `herdr worktree remove --workspace <ID>`
   (`open_workspace_id` in `herdr worktree list --cwd <repo-root>`), then
   `git branch -d <branch>`. If either refuses (dirty worktree, unmerged branch), report it and
