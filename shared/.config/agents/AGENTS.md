@@ -80,7 +80,9 @@
   comments that restate the code, describe session-local context (what was discussed or
   changed in this conversation), or explain the obvious. Keep only "why not" comments: why
   the code does not take the simpler or more obvious approach, including the constraint or
-  external fact that rules it out. Match the surrounding code's density.
+  external fact that rules it out. Match the surrounding code's density. Documentation
+  comments (GoDoc, JSDoc, Python docstrings, etc.) are not limited to "why not": follow the
+  language's and the project's conventions for them.
 
 ## Code style
 
