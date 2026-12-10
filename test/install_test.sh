@@ -648,6 +648,7 @@ expect_rc 0
 expect_output '\[x\] vim (shell, config)$'
 expect_output '\[ \] tmux (bin, shell, config)$'
 expect_output '\[ \] aws (bin, shell)$'
+expect_output '\[ \] oci (bin, shell)$'
 expect_output '\[x\] removed-app (removed)$'
 if [ "$(snapshot)" != "$before" ]; then
   fail '--list changed the home directory'

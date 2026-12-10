@@ -39,7 +39,9 @@
       "Read(~/.kube/**)",
       "Read(~/.config/kube/**)",
       "Read(~/.aws/**)",
-      "Read(~/.config/aws/**)"
+      "Read(~/.config/aws/**)",
+      "Read(~/.oci/**)",
+      "Read(~/.config/oci/**)"
     ]
   },
   "hooks": {
