@@ -130,10 +130,7 @@
   `feat(scope): XXXにYYYを追加`.
 - A commit message is a single subject line in principle. Add a body only when there is a
   strong reason, and ask before adding it.
-- When rewriting existing commits, also reset AuthorDate to the current time so that it matches
-  CommitDate: `git commit --amend --no-edit --date="$(date -R)"`,
-  `git rebase --ignore-date <base>`. Rewrite only commits on a work branch that has not been
-  merged into the default branch.
+- Before rewriting existing commits, use the `rewrite-commits` skill.
 - "Suggest / draft a commit message" means **present the text only**. Do not run `git add` or
   `git commit`. Only execute a commit when explicitly told to "commit this".
 
@@ -143,73 +140,13 @@
   starting, and take their context and constraints into account.
 - Phrase an issue title as the action to take: an imperative in English (`Add YYY to XXX`),
   ending in 「する」 in Japanese (「XXXにYYYを追加する」).
-- Write a pull request title in the same form as a commit subject (see Commits), e.g.
-  `feat(scope): XXXにYYYを追加`.
-- For a pull request body, use the repository's pull request template as is when there is one,
-  keeping its comments, and fill in only the following. Add nothing else unless instructed.
-  - Link the corresponding issue with `- closes <issue URL>`.
-  - Summarize the change in one sentence: the issue title in past tense. In Japanese, change
-    the trailing 「する」 to 「しました。」: 「XXXにYYYを追加しました。」.
-  - Describe how the change was verified, matching what it is. When tests or CI cover it, say
-    so (e.g. "Only removes unused code; covered by CI."). When unsure, ask.
-- Create a pull request as a draft (`gh pr create --draft`) unless told otherwise.
-- Base a pull request on the default branch. Use another base only when the user, after
-  hearing the reason and how long that branch will live, explicitly approves a short-lived one.
-  Do not stack pull requests or make one depend on another unless instructed; when stacking
-  seems necessary, ask.
-- When pushing back on an incorrect review comment (e.g. CodeRabbit), do not flatly assert it
-  is wrong. State your premise in one sentence, back it with concrete evidence (files, code,
-  behavior), and lead the reviewer to notice the mistake with questions ("Isn't it the case
-  that ...?"). Close by leaving the judgment to them ("Is this finding valid?") to prompt
-  resolving it as invalid. Verify the finding itself rigorously against real data/behavior;
-  only the delivery is question-form.
+- Before creating a pull request, use the `create-pr` skill.
+- Before replying to a bot's review comment, use the `reply-bot-review` skill.
 
 ## Git worktrees and branches
 
 - For issue work, do not work in the main worktree; give each branch its own linked worktree
   at `<repo-root>/.worktrees/<branch>` and its own herdr workspace. A parent issue gets a
   worktree and workspace too; each sub-issue gets its own.
-- Branch names:
-  - With issues: `<prefix>/<issue-numbers>-<summary>`. One branch may cover multiple issues;
-    join their numbers with `-` in ascending order (e.g. `36357-36358`).
-  - Without an issue: `chore/<summary>`.
-  - `<summary>`: short English kebab-case, translating/summarizing the issue title or task.
-    Examples: `feature/1234-add-pagination` (single),
-    `fix/36357-36358-point-event-lifecycle-validation` (multiple).
-  - `<prefix>`: choose by issue type (bug fixes → `fix/`, feature work → `feat/` or
-    `feature/`, whichever the repository's existing branches use). Judge by the label/type,
-    and when unsure of either, ask.
-- When given an issue link and asked to work on it, or asked to create a workspace for a task
-  with no issue (e.g. investigation), create its worktree and workspace, start Claude there,
-  and hand over the requirements instead of working on it yourself. If you are already in that
-  branch's worktree, work there.
-  1. `herdr worktree create --cwd <repo-root> --branch <branch> --base <default-branch> --path <repo-root>/.worktrees/<branch> --label <summary> --no-focus`
-  2. `herdr agent start <name> --kind claude --pane <root-pane-id>`
-  3. `herdr agent prompt <name> "<requirements>"`
-  - `<default-branch>` is the output of `git symbolic-ref --short refs/remotes/origin/HEAD`
-    without the `origin/` prefix.
-  - `<root-pane-id>` is `.result.root_pane.pane_id` of the create output. `<name>` must be
-    unique and match `[a-z][a-z0-9_-]{0,31}`.
-  - `<summary>` in `--label` is the same `<summary>` as in the branch name, without the issue
-    numbers.
-  - In `<requirements>`, include the issue link, if any, and the user's instruction verbatim,
-    state that the user has approved starting the work, and mark anything the user did not
-    state as your own inference.
-  - Outside herdr (`HERDR_ENV` is not `1`):
-    `git worktree add -b <branch> <repo-root>/.worktrees/<branch> <default-branch>`, and work
-    there yourself.
-- When told to clean up (close) a branch's workspace, first confirm which workspace, worktree,
-  and branch are meant; if that is ambiguous, list them and ask before removing anything.
-  Then check that:
-  1. the worktree has no uncommitted changes,
-  2. the changes are merged into the default branch (`gh pr view <branch> --json state`
-     shows `MERGED`, or `git branch -r --contains <branch>` includes `origin/<default-branch>`),
-  3. for an investigation session, the investigation is complete.
-
-  If any check fails, remove nothing; report which one and wait for instructions. Otherwise
-  remove its worktree and branch from the main
-  worktree, not from the workspace being removed: `herdr worktree remove --workspace <ID>`
-  (`open_workspace_id` in `herdr worktree list --cwd <repo-root>`), then
-  `git branch -d <branch>`. If either refuses (dirty worktree, unmerged branch), report it and
-  ask before using `--force` or `-D`; `-D` needs no asking once
-  `gh pr view <branch> --json state` shows `MERGED`.
+- Before creating a workspace, use the `create-workspace` skill. Before cleaning up a
+  workspace, use the `remove-workspace` skill.
