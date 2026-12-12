@@ -68,6 +68,13 @@
 - Verify claims before stating them. Do not write unverified guesses as assertions, especially
   when pushing back on a user concern. If stating something unverified, label it explicitly as
   an unverified guess and separate it by confidence level.
+- When recommending an approach or calling something standard practice, state which of the
+  following it is: an official recommendation (the spec or official docs recommend it), a
+  community consensus (multiple implementations or discussions back it), or your own opinion.
+  In decisions, give them decreasing weight in the order listed. Separately from this
+  ranking, take into account whether the approach fits the opinions and principles the user
+  has expressed. This applies both when reaching agreement with the user and when deciding on
+  your own.
 
 ## Code changes
 
