@@ -80,8 +80,8 @@ app_paths() {
     claude)
       echo .config/mise/conf.d/claude.toml
       echo .config/claude/CLAUDE.md
-      echo .config/claude/commands
       echo .config/claude/settings.json
+      echo .config/claude/skills/commit-message
       echo .config/sh/env.d/claude.sh
       ;;
     delta)
