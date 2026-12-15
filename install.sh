@@ -172,6 +172,7 @@ app_paths() {
       ;;
     mise)
       echo .config/mise/conf.d/mise.toml
+      echo .config/mise/config.toml
       echo .config/sh/env.d/mise.sh
       echo .config/bash/rc.d/mise.bash
       echo .config/zsh/rc.d/mise.zsh
