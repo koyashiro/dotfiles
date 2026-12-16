@@ -82,7 +82,6 @@ app_paths() {
       echo .config/claude/CLAUDE.md
       echo .config/claude/settings.json
       echo .config/claude/skills/commit-message
-      echo .config/claude/skills/create-pr
       echo .config/claude/skills/create-review-workspace
       echo .config/claude/skills/create-workspace
       echo .config/claude/skills/remove-workspace

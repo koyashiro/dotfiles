@@ -140,7 +140,6 @@
   starting, and take their context and constraints into account.
 - Phrase an issue title as the action to take: an imperative in English (`Add YYY to XXX`),
   ending in 「する」 in Japanese (「XXXにYYYを追加する」).
-- Before creating a pull request, use the `create-pr` skill.
 - Before replying to a bot's review comment, use the `reply-bot-review` skill.
 
 ## Git worktrees and branches
