@@ -148,6 +148,8 @@ app_paths() {
     herdr)
       echo .config/mise/conf.d/herdr.toml
       echo .config/herdr/config.toml
+      echo .config/bash/rc.d/herdr.bash
+      echo .config/zsh/rc.d/herdr.zsh
       ;;
     jq)
       echo .config/mise/conf.d/jq.toml

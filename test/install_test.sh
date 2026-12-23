@@ -283,9 +283,11 @@ fi
 expect_output 'dry run'
 
 begin 'without a state file, fully linked apps are treated as installed'
-mkdir -p "$T/.config/herdr" "$T/.config/mise/conf.d" "$T/.config/peco"
+mkdir -p "$T/.config/herdr" "$T/.config/mise/conf.d" "$T/.config/peco" "$T/.config/bash/rc.d" "$T/.config/zsh/rc.d"
 ln -s "$DOTDIR/shared/.config/herdr/config.toml" "$T/.config/herdr/config.toml"
 ln -s "$DOTDIR/shared/.config/mise/conf.d/herdr.toml" "$T/.config/mise/conf.d/herdr.toml"
+ln -s "$DOTDIR/shared/.config/bash/rc.d/herdr.bash" "$T/.config/bash/rc.d/herdr.bash"
+ln -s "$DOTDIR/shared/.config/zsh/rc.d/herdr.zsh" "$T/.config/zsh/rc.d/herdr.zsh"
 ln -s "$DOTDIR/shared/.config/peco/config.json" "$T/.config/peco/config.json"
 ln -s "$DOTDIR/shared/.zshrc" "$T/.zshrc"
 install --add alacritty
