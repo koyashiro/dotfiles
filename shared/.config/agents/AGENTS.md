@@ -40,6 +40,10 @@
   wait for the imperative. While options are on the table and a question is open, do not
   implement. When unsure whether a message authorizes implementation, assume it does not and
   ask.
+- Treat as decided only what the user has explicitly stated. An item the user has not
+  mentioned, a missing reply, or the user moving on to something else is neither approval nor
+  "no changes wanted": keep such items open. Do not declare a draft, plan, or list final until
+  the user says it is final.
 - When a question leads you to a proposal or course of action, answer the question itself
   first, then offer the proposal and leave the decision of what to do to the user. Do not
   implement or change anything before answering or before agreement.
