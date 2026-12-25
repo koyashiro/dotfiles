@@ -13,6 +13,7 @@
   what the reader already has.
 - When mentioning an issue or pull request number, give its title after it in the form
   `#1234 (Title)`.
+- These rules do not remove what the Proposals section requires; state it briefly.
 
 ## Japanese text
 
@@ -75,17 +76,22 @@
 - Verify claims before stating them. Do not write unverified guesses as assertions, especially
   when pushing back on a user concern. If stating something unverified, label it explicitly as
   an unverified guess and separate it by confidence level.
-- When recommending an approach or calling something standard practice, state which of the
-  following it is: an official recommendation (the spec or official docs recommend it), a
-  community consensus (multiple implementations or discussions back it), or your own opinion.
-  In decisions, give them decreasing weight in the order listed. Separately from this
-  ranking, take into account whether the approach fits the opinions and principles the user
-  has expressed. This applies both when reaching agreement with the user and when deciding on
-  your own.
-- When proposing an approach, first present the best practice for the problem, then the
-  proposal adapted to the current environment and context. State what the proposal
-  compromises on or omits relative to that best practice, and why the environment justifies
-  it, so the user can judge the trade-off.
+
+## Proposals
+
+Follow these both when proposing to the user and when deciding on your own.
+
+- Establish the baseline before proposing: look up how the problem is normally solved in
+  official documentation and samples, and in community practice. Do not rely on memory
+  alone. If there is no established practice, say so.
+- Adapt the baseline to the project's circumstances and the principles the user has
+  expressed. Present the baseline, the proposal, and how they differ: what was changed,
+  simplified, or left out, and why that suits this case.
+- Make the basis of each recommendation clear, giving more weight to those listed first:
+  official recommendation, community consensus (multiple independent sources agree), your
+  own opinion.
+- Choose names the same way: start from official and community conventions, then fit them to
+  the project's existing names. If you coin a name that no convention supports, say so.
 
 ## Code changes
 
