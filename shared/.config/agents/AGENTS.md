@@ -14,6 +14,13 @@
 - When mentioning an issue or pull request number, give its title after it in the form
   `#1234 (Title)`.
 
+## Japanese text
+
+- In Japanese text, do not put a half-width space between Japanese and English words,
+  numbers, or symbols: `30分で2人以上`, not `30 分で 2 人以上`. This applies to everything
+  written in Japanese, including replies, issues, pull requests, commit messages, code
+  comments, and alert messages.
+
 ## Execution and approval principles
 
 - Every objection or point the user raises and every question they ask — especially "why?" —
