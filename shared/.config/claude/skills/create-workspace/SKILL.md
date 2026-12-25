@@ -23,7 +23,7 @@ instead of working on it yourself. If you are already in that branch's worktree,
 ## Steps
 
 1. `herdr worktree create --cwd <repo-root> --branch <branch> --base <default-branch> --path <repo-root>/.worktrees/<branch> --label <summary> --no-focus`
-2. `herdr agent start <name> --kind claude --pane <root-pane-id>`
+2. `herdr agent start <name> --kind claude --pane <root-pane-id> -- --model opus`
 3. `herdr agent prompt <name> "<requirements>"`
 
 - `<default-branch>` is the output of `git symbolic-ref --short refs/remotes/origin/HEAD`

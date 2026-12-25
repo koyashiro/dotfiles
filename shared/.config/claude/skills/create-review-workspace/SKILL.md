@@ -18,7 +18,7 @@ The agent assists the user's review; it does not review the pull request on its 
    `git -C <repo-root> worktree add --detach <repo-root>/.worktrees/<head> FETCH_HEAD`.
    Check first that `origin` points to `<owner>/<repo>`; if not, stop and ask.
 4. `herdr worktree open --cwd <repo-root> --path <repo-root>/.worktrees/<head> --label review-<number> --no-focus`
-5. `herdr agent start <name> --kind claude --pane <root-pane-id>`, then
+5. `herdr agent start <name> --kind claude --pane <root-pane-id> -- --model opus`, then
    `herdr agent prompt <name> "<instructions>"`.
 
 - The worktree is detached so that no local branch is left to clean up, and so that pull

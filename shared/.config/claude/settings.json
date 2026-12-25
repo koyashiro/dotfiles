@@ -44,6 +44,7 @@
       "Read(~/.config/oci/**)"
     ]
   },
+  "model": "opus",
   "hooks": {
     "SessionStart": [
       {

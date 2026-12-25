@@ -88,6 +88,7 @@ app_paths() {
       echo .config/claude/skills/reply-bot-review
       echo .config/claude/skills/rewrite-commits
       echo .config/sh/env.d/claude.sh
+      echo .config/sh/rc.d/claude.sh
       ;;
     delta)
       echo .config/mise/conf.d/delta.toml
