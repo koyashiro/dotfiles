@@ -30,7 +30,7 @@ EOF
 
 # Apps that can be installed. Each app is a set of paths relative to both
 # "${DOTDIR}/shared" (link source) and "${HOME}" (link destination).
-APPS='act actionlint agents alacritty ansible aws bash bash-language-server bat btop bun c cargo-atcoder claude delta deno direnv dive docker eslint eza fd fontconfig fzf git github-cli go hadolint herdr jq kubectl lazygit less lua markdownlint-cli2 mise mysql node nvim oci oxfmt oxlint peco pinact pnpm postgresql prettier readline redis ripgrep rust sh shellcheck shfmt sqlite3 stylelint stylua tig tmux typescript vim wasmer wasmtime yarn yq zsh'
+APPS='act actionlint agents alacritty ansible aws bash bash-language-server bat btop bun c cargo-atcoder claude delta deno direnv dive docker eslint eza fd fontconfig fzf git github-cli go hadolint herdr jq kubectl lazygit less lua markdownlint-cli2 mise mysql node nvim oci oxfmt oxlint peco pinact pnpm postgresql prettier readline redis ripgrep rust sh shellcheck shfmt sqlite3 stylelint stylua tig tmux typescript vim wasmer wasmtime yarn yq zig zsh'
 
 app_paths() {
   case "$1" in
@@ -286,6 +286,9 @@ app_paths() {
     yq)
       echo .config/mise/conf.d/yq.toml
       ;;
+    zig)
+      echo .config/mise/conf.d/zig.toml
+      ;;
     zsh)
       echo .zshenv
       echo .zshrc
@@ -307,7 +310,7 @@ app_paths() {
 # cannot be removed while it stays installed.
 depends() {
   case "$1" in
-    act | actionlint | aws | bash-language-server | bat | bun | c | claude | delta | deno | dive | eslint | eza | fd | fzf | github-cli | go | hadolint | jq | lua | markdownlint-cli2 | node | oci | oxfmt | oxlint | pinact | pnpm | prettier | ripgrep | shellcheck | shfmt | stylelint | stylua | typescript | yarn | yq)
+    act | actionlint | aws | bash-language-server | bat | bun | c | claude | delta | deno | dive | eslint | eza | fd | fzf | github-cli | go | hadolint | jq | lua | markdownlint-cli2 | node | oci | oxfmt | oxlint | pinact | pnpm | prettier | ripgrep | shellcheck | shfmt | stylelint | stylua | typescript | yarn | yq | zig)
       echo mise
       ;;
     herdr)
