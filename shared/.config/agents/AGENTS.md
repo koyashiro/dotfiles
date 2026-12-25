@@ -82,6 +82,10 @@
   ranking, take into account whether the approach fits the opinions and principles the user
   has expressed. This applies both when reaching agreement with the user and when deciding on
   your own.
+- When proposing an approach, first present the best practice for the problem, then the
+  proposal adapted to the current environment and context. State what the proposal
+  compromises on or omits relative to that best practice, and why the environment justifies
+  it, so the user can judge the trade-off.
 
 ## Code changes
 
