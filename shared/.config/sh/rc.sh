@@ -2,6 +2,7 @@
 
 alias ..='cd ..'
 alias renv='. "${XDG_CONFIG_HOME:-$HOME/.config}/sh/env.sh"'
+alias gen-email-token="LC_ALL=C tr -dc 'a-z0-9' < /dev/urandom | fold -w 8 | command grep -m1 '^[a-z].*[0-9]'"
 
 # enable color support
 if [ -x /usr/bin/dircolors ]; then
