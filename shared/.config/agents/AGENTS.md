@@ -17,10 +17,12 @@
 
 ## Japanese text
 
-- In Japanese text, do not put a half-width space between Japanese and English words,
-  numbers, or symbols: `30分で2人以上`, not `30 分で 2 人以上`. This applies to everything
-  written in Japanese, including replies, issues, pull requests, commit messages, code
-  comments, and alert messages.
+These rules apply to everything written in Japanese.
+
+- Do not put spaces between Japanese text and English words, numbers, or symbols:
+  `30分で2人以上`, not `30 分で 2 人以上`.
+- Inline code is the exception. Separate it from the surrounding Japanese words with spaces:
+  ``設定は `config.toml` に書く``, not ``設定は`config.toml`に書く``.
 
 ## Execution and approval principles
 
